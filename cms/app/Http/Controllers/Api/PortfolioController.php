@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Certificate;
 use App\Models\Experience;
 use App\Models\Profile;
 use App\Models\Project;
@@ -107,6 +108,28 @@ class PortfolioController extends Controller
             ]);
 
         return response()->json($experiences);
+    }
+
+    public function certificates(): JsonResponse
+    {
+        $certificates = Certificate::query()
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->orderByDesc('issued_year')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Certificate $cert) => [
+                'id' => $cert->id,
+                'title' => $cert->title,
+                'issuer' => $cert->issuer,
+                'category' => $cert->category,
+                'issuedYear' => $cert->issued_year,
+                'credentialId' => $cert->credential_id ?? '',
+                'credentialUrl' => $cert->credential_url ?? '',
+                'fileUrl' => $this->resolveMediaUrl($cert->file_path),
+            ]);
+
+        return response()->json($certificates);
     }
 
     private function transformProject(Project $project): array

@@ -51,7 +51,7 @@ export default function Contact() {
     <section id="contact" className="py-20 md:py-24 bg-canvas">
       <div className="swiss-container">
         <SectionHeader
-          index="05"
+          index="06"
           title="Let's Build Something"
           subtitle="Kontak & Kolaborasi"
           rightMeta="OPEN: FREELANCE & REMOTE FULL-TIME"

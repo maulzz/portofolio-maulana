@@ -40,7 +40,7 @@ export default function GithubStats() {
     >
       <div className="swiss-container">
         <SectionHeader
-          index="04"
+          index="05"
           title="GitHub Activity"
           subtitle="Open Source & Kontribusi"
           rightMeta={`@${githubUsername}`}

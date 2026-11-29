@@ -10,6 +10,7 @@ import type { ProfileData } from "../types/profile";
 import type { ProjectItem } from "../types/project";
 import type { SkillCategory } from "../types/skill";
 import type { ExperienceItem } from "../types/experience";
+import type { CertificateItem } from "../types/certificate";
 
 interface ResourceStatus {
   loading: boolean;
@@ -21,10 +22,12 @@ interface PortfolioContextValue {
   projects: ProjectItem[];
   skills: SkillCategory[];
   experiences: ExperienceItem[];
+  certificates: CertificateItem[];
   status: {
     projects: ResourceStatus;
     skills: ResourceStatus;
     experiences: ResourceStatus;
+    certificates: ResourceStatus;
   };
 }
 
@@ -35,10 +38,18 @@ const defaultValue: PortfolioContextValue = {
   projects: [],
   skills: [],
   experiences: [],
+  certificates: [],
   status: {
     projects: { loading: Boolean(CMS_BASE_URL), disconnected: !CMS_BASE_URL },
     skills: { loading: Boolean(CMS_BASE_URL), disconnected: !CMS_BASE_URL },
-    experiences: { loading: Boolean(CMS_BASE_URL), disconnected: !CMS_BASE_URL },
+    experiences: {
+      loading: Boolean(CMS_BASE_URL),
+      disconnected: !CMS_BASE_URL,
+    },
+    certificates: {
+      loading: Boolean(CMS_BASE_URL),
+      disconnected: !CMS_BASE_URL,
+    },
   },
 };
 
@@ -69,26 +80,38 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     }
 
     async function loadFromCms() {
-      const [profileRes, projectsRes, skillsRes, experiencesRes] =
-        await Promise.all([
-          fetchJson<ProfileData>("/profile"),
-          fetchJson<ProjectItem[]>("/projects"),
-          fetchJson<SkillCategory[]>("/skills"),
-          fetchJson<ExperienceItem[]>("/experiences"),
-        ]);
+      const [
+        profileRes,
+        projectsRes,
+        skillsRes,
+        experiencesRes,
+        certificatesRes,
+      ] = await Promise.all([
+        fetchJson<ProfileData>("/profile"),
+        fetchJson<ProjectItem[]>("/projects"),
+        fetchJson<SkillCategory[]>("/skills"),
+        fetchJson<ExperienceItem[]>("/experiences"),
+        fetchJson<CertificateItem[]>("/certificates"),
+      ]);
 
       if (controller.signal.aborted) return;
 
       setData((prev) => ({
-        profile: profileRes.ok && profileRes.data ? profileRes.data : prev.profile,
+        profile:
+          profileRes.ok && profileRes.data ? profileRes.data : prev.profile,
         projects: projectsRes.ok && projectsRes.data ? projectsRes.data : [],
         skills: skillsRes.ok && skillsRes.data ? skillsRes.data : [],
         experiences:
           experiencesRes.ok && experiencesRes.data ? experiencesRes.data : [],
+        certificates:
+          certificatesRes.ok && certificatesRes.data
+            ? certificatesRes.data
+            : [],
         status: {
           projects: { loading: false, disconnected: !projectsRes.ok },
           skills: { loading: false, disconnected: !skillsRes.ok },
           experiences: { loading: false, disconnected: !experiencesRes.ok },
+          certificates: { loading: false, disconnected: !certificatesRes.ok },
         },
       }));
     }

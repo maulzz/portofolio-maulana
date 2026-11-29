@@ -9,8 +9,9 @@ export default function Navbar() {
     { index: "01", name: "Projects", href: "#project" },
     { index: "02", name: "Skills", href: "#skills" },
     { index: "03", name: "Experience", href: "#education" },
-    { index: "04", name: "GitHub", href: "#github" },
-    { index: "05", name: "Contact", href: "#contact" },
+    { index: "04", name: "Certificates", href: "#certificates" },
+    { index: "05", name: "GitHub", href: "#github" },
+    { index: "06", name: "Contact", href: "#contact" },
   ];
 
   return (

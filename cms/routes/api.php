@@ -9,4 +9,5 @@ Route::prefix('v1')->group(function () {
     Route::get('/projects/{slug}', [PortfolioController::class, 'project']);
     Route::get('/skills', [PortfolioController::class, 'skills']);
     Route::get('/experiences', [PortfolioController::class, 'experiences']);
+    Route::get('/certificates', [PortfolioController::class, 'certificates']);
 });
