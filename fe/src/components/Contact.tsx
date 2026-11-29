@@ -6,6 +6,7 @@ import {
   FaXmark,
 } from "react-icons/fa6";
 import SectionHeader from "./ui/SectionHeader";
+import { Reveal } from "./ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 
 export default function Contact() {
@@ -57,7 +58,8 @@ export default function Contact() {
           rightMeta="OPEN: FREELANCE & REMOTE FULL-TIME"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Info */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-base md:text-lg text-ink-muted leading-relaxed border-l-4 border-primary pl-4">
@@ -170,6 +172,7 @@ export default function Contact() {
             </form>
           </div>
         </div>
+        </Reveal>
       </div>
 
       {showSuccess && (

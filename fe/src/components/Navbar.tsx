@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePortfolio } from "../context/PortfolioContext";
+import ThemeToggle from "./ui/ThemeToggle";
 
 export default function Navbar() {
   const { profile } = usePortfolio();
@@ -26,7 +27,7 @@ export default function Navbar() {
               {profile.brandName}
             </a>
 
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1.5">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -37,9 +38,13 @@ export default function Navbar() {
                   <span>{link.name}</span>
                 </a>
               ))}
+              <div className="ml-2 pl-2 border-l border-border-subtle">
+                <ThemeToggle />
+              </div>
             </div>
 
-            <div className="md:hidden flex items-center">
+            <div className="md:hidden flex items-center gap-2">
+              <ThemeToggle />
               <button
                 onClick={() => setIsOpen(true)}
                 aria-label="Open menu"

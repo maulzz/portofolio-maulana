@@ -1,4 +1,6 @@
+import { motion } from "motion/react";
 import SectionHeader from "./ui/SectionHeader";
+import { SWISS_EASE } from "./ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 import { SkillIcon } from "../utils/skillIcon";
 
@@ -59,8 +61,19 @@ export default function Skills() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillGroups.map((group) => (
-              <div key={group.code} className="neo-card flex flex-col">
+            {skillGroups.map((group, idx) => (
+              <motion.div
+                key={group.code}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.28,
+                  delay: (idx % 3) * 0.06,
+                  ease: SWISS_EASE,
+                }}
+                className="neo-card flex flex-col"
+              >
                 <div className="px-6 py-4 border-b-2 border-border bg-surface-muted flex items-center justify-between">
                   <h3 className="font-heading text-base font-black uppercase tracking-tight text-ink">
                     {group.category}
@@ -94,7 +107,7 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

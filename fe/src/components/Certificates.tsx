@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   FaArrowUpRightFromSquare,
   FaChevronDown,
@@ -7,6 +8,7 @@ import {
   FaXmark,
 } from "react-icons/fa6";
 import SectionHeader from "./ui/SectionHeader";
+import { SWISS_EASE } from "./ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 import type { CertificateCategory, CertificateItem } from "../types/certificate";
 
@@ -163,9 +165,17 @@ export default function Certificates() {
             </div>
 
             {/* 3-Column Swiss Certificate Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {displayedItems.map((cert) => (
-                <article
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: SWISS_EASE }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {displayedItems.map((cert) => (
+                  <article
                   key={cert.id}
                   className="neo-card p-6 flex flex-col justify-between hover:shadow-neo-lg transition-shadow"
                 >
@@ -217,8 +227,9 @@ export default function Certificates() {
                     )}
                   </div>
                 </article>
-              ))}
-            </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
 
             {filteredItems.length > INITIAL_LIMIT && (
               <div className="mt-10 flex justify-center">
@@ -245,37 +256,47 @@ export default function Certificates() {
       </div>
 
       {/* Neo-Brutalist Certificate Lightbox */}
-      {previewCert && previewCert.fileUrl && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
-          onClick={() => setPreviewCert(null)}
-        >
-          <div
-            className="w-full max-w-4xl bg-surface border-2 border-border shadow-neo-lg animate-popUp"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {previewCert && previewCert.fileUrl && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+            onClick={() => setPreviewCert(null)}
           >
-            <div className="h-12 bg-gradient-primary text-on-primary border-b-2 border-border px-4 flex items-center justify-between gap-3">
-              <span className="font-mono text-xs font-bold truncate">
-                {previewCert.title.toUpperCase()} — {previewCert.issuer}
-              </span>
-              <button
-                onClick={() => setPreviewCert(null)}
-                aria-label="Close certificate preview"
-                className="w-7 h-7 bg-surface text-ink border border-border flex items-center justify-center hover:bg-accent flex-shrink-0"
-              >
-                <FaXmark className="text-sm" />
-              </button>
-            </div>
-            <div className="bg-surface-muted max-h-[80vh] overflow-auto flex items-center justify-center p-4">
-              <img
-                src={previewCert.fileUrl}
-                alt={previewCert.title}
-                className="max-h-[74vh] w-auto object-contain border border-border"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2, ease: SWISS_EASE }}
+              className="w-full max-w-4xl bg-surface border-2 border-border shadow-neo-lg"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="h-12 bg-gradient-primary text-on-primary border-b-2 border-border px-4 flex items-center justify-between gap-3">
+                <span className="font-mono text-xs font-bold truncate">
+                  {previewCert.title.toUpperCase()} — {previewCert.issuer}
+                </span>
+                <button
+                  onClick={() => setPreviewCert(null)}
+                  aria-label="Close certificate preview"
+                  className="w-7 h-7 bg-surface text-ink border border-border flex items-center justify-center hover:bg-accent flex-shrink-0"
+                >
+                  <FaXmark className="text-sm" />
+                </button>
+              </div>
+              <div className="bg-surface-muted max-h-[80vh] overflow-auto flex items-center justify-center p-4">
+                <img
+                  src={previewCert.fileUrl}
+                  alt={previewCert.title}
+                  className="max-h-[74vh] w-auto object-contain border border-border"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

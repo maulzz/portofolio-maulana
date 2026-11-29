@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
 import SectionHeader from "./ui/SectionHeader";
+import { SWISS_EASE } from "./ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 import type { ExperienceCategory } from "../types/experience";
 
@@ -145,9 +147,17 @@ export default function Education() {
             </div>
 
             {/* Timeline Rows */}
-            <div className="space-y-5">
-              {displayedItems.map((item) => (
-                <article
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: SWISS_EASE }}
+                className="space-y-5"
+              >
+                {displayedItems.map((item) => (
+                  <article
                   key={item.id}
                   className="bg-surface border-2 border-border shadow-neo-sm hover:shadow-neo transition-shadow grid grid-cols-1 lg:grid-cols-12"
                 >
@@ -203,8 +213,9 @@ export default function Education() {
                     )}
                   </div>
                 </article>
-              ))}
-            </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
 
             {/* Show More / Collapse Button */}
             {filteredItems.length > INITIAL_LIMIT && (

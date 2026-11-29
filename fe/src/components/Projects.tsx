@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import { FaRegWindowMaximize, FaMinus, FaArrowRight } from "react-icons/fa6";
 import SectionHeader from "./ui/SectionHeader";
+import { SWISS_EASE } from "./ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 import { resolveProjectImage } from "../utils/projectMedia";
 
@@ -104,13 +106,24 @@ export default function Projects() {
                   : "";
 
                 return (
-                  <Link
+                  <motion.div
                     key={project.id}
-                    to={`/projects/${project.slug}`}
-                    className={`group neo-card-interactive flex flex-col overflow-hidden ${
-                      isFeatured ? "md:col-span-2 md:grid md:grid-cols-12" : ""
-                    }`}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: Math.min(idx, 3) * 0.06,
+                      ease: SWISS_EASE,
+                    }}
+                    className={isFeatured ? "md:col-span-2" : ""}
                   >
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className={`group neo-card-interactive flex flex-col overflow-hidden h-full ${
+                        isFeatured ? "md:grid md:grid-cols-12" : ""
+                      }`}
+                    >
                     {/* Thumbnail */}
                     <div
                       className={`overflow-hidden bg-surface-muted relative ${
@@ -189,6 +202,7 @@ export default function Projects() {
                       </div>
                     </div>
                   </Link>
+                  </motion.div>
                 );
               })}
             </div>

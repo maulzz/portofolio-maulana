@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -9,6 +10,8 @@ import {
 } from "react-icons/fa6";
 import { resolveProjectImage } from "../utils/projectMedia";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ui/ThemeToggle";
+import { SWISS_EASE } from "../components/ui/MotionPrimitives";
 import { usePortfolio } from "../context/PortfolioContext";
 
 function EmptyPlaceholder({ label }: { label: string }) {
@@ -90,6 +93,15 @@ export default function ProjectDetailPage() {
   }, [slug]);
 
   useEffect(() => {
+    if (project) {
+      document.title = `${project.title} | Wildan Maulana Habibi`;
+    }
+    return () => {
+      document.title = "Wildan Maulana Habibi | Full-Stack & Mobile Developer";
+    };
+  }, [project]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightbox(null);
     };
@@ -153,15 +165,26 @@ export default function ProjectDetailPage() {
             <FaArrowLeft className="text-[11px]" /> Back to Projects
           </Link>
 
-          <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-ink-muted">
-            <span>PROJECTS</span>
-            <span>/</span>
-            <span className="font-bold text-ink uppercase">{project.slug}</span>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-ink-muted">
+              <span>PROJECTS</span>
+              <span>/</span>
+              <span className="font-bold text-ink uppercase">
+                {project.slug}
+              </span>
+            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <main className="flex-grow">
+      <motion.main
+        key={project.slug}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: SWISS_EASE }}
+        className="flex-grow"
+      >
         {/* Hero / Overview & Links */}
         <section className="py-12 md:py-16 border-b-2 border-border bg-surface">
           <div className="swiss-container">
@@ -572,20 +595,29 @@ export default function ProjectDetailPage() {
             </div>
           </div>
         </section>
-      </main>
+      </motion.main>
 
       <Footer />
 
       {/* Screenshot Lightbox */}
-      {lightboxIndex !== null && project.screenshots[lightboxIndex] && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
-          onClick={closeLightbox}
-        >
-          <div
-            className="w-full max-w-5xl bg-surface border-2 border-border shadow-neo-lg"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {lightboxIndex !== null && project.screenshots[lightboxIndex] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+            onClick={closeLightbox}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2, ease: SWISS_EASE }}
+              className="w-full max-w-5xl bg-surface border-2 border-border shadow-neo-lg"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="h-11 bg-gradient-primary text-on-primary border-b-2 border-border px-4 flex items-center justify-between">
               <span className="font-mono text-xs font-bold">
                 SCREENSHOT {lightboxIndex + 1} / {project.screenshots.length}
@@ -638,9 +670,10 @@ export default function ProjectDetailPage() {
                 </button>
               </div>
             )}
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

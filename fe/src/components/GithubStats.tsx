@@ -3,11 +3,14 @@ import { GitHubCalendar } from "react-github-calendar";
 import { FaBookBookmark, FaUserAstronaut } from "react-icons/fa6";
 import { SiJavascript, SiTypescript, SiPhp } from "react-icons/si";
 import SectionHeader from "./ui/SectionHeader";
+import { Reveal } from "./ui/MotionPrimitives";
 import { themeManager } from "../config/theme";
 import { usePortfolio } from "../context/PortfolioContext";
+import { useThemeMode } from "../context/ThemeContext";
 
 export default function GithubStats() {
   const { profile } = usePortfolio();
+  const { mode } = useThemeMode();
   const githubUsername = profile.githubUsername;
 
   const [stats, setStats] = useState({
@@ -46,7 +49,8 @@ export default function GithubStats() {
           rightMeta={`@${githubUsername}`}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div className="neo-card p-6 md:p-8 flex flex-col justify-between">
             <div className="flex justify-between items-center mb-6 pb-3 border-b border-border-subtle">
               <span className="swiss-label">Public Repos</span>
@@ -101,13 +105,15 @@ export default function GithubStats() {
               username={githubUsername}
               blockSize={14}
               blockMargin={4}
-              colorScheme="light"
+              colorScheme={mode}
               theme={{
                 light: themeManager.githubCalendarScale,
+                dark: themeManager.githubCalendarScale,
               }}
             />
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

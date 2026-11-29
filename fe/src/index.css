@@ -70,6 +70,43 @@
   --shadow-neo-lg: 8px 8px 0px 0px var(--color-border);
 }
 
+:root[data-theme="dark"] {
+  --color-primary: #3b82f6;
+  --color-accent: #ffd700;
+
+  --color-canvas: #0d0d0f;
+  --color-surface: #16161a;
+  --color-surface-muted: #202026;
+  --color-ink: #f4f4f0;
+  --color-ink-muted: #a1a1aa;
+  --color-border: #e4e4de;
+  --color-border-subtle: #2e2e36;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #111111;
+
+  --color-primary-soft: color-mix(
+    in srgb,
+    var(--color-primary) 16%,
+    var(--color-surface)
+  );
+  --color-primary-tint-1: color-mix(
+    in srgb,
+    var(--color-primary) 28%,
+    var(--color-surface)
+  );
+  --color-primary-tint-2: color-mix(
+    in srgb,
+    var(--color-primary) 58%,
+    var(--color-surface)
+  );
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 72%, #ffffff);
+  --color-accent-soft: color-mix(
+    in srgb,
+    var(--color-accent) 18%,
+    var(--color-surface)
+  );
+}
+
 @layer base {
   body {
     background-color: var(--color-canvas);
